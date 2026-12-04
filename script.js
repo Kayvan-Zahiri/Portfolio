@@ -200,7 +200,7 @@
         place(byScene.get(en.target));
         io.unobserve(en.target);
       }
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
     scenes.forEach(scene => io.observe(scene));
   } else {
     scenes.forEach(scene => place(byScene.get(scene)));

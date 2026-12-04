@@ -5,14 +5,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kayvan Zahiri, AI engineer in San Francisco</title>
-  <meta name="description" content="Kayvan Zahiri is an AI engineer in San Francisco, the founder of BuildGist and ResumeAI, and a software engineer at Clipboard Sports." />
+  <meta name="description" content="Kayvan Zahiri is a San Francisco AI engineer working on voice AI, model evaluation and developer tools. Founder of BuildGist and ResumeAI and co-author of Slim Attention." />
   <meta name="theme-color" content="#e9eaec" />
   <link rel="canonical" href="https://kayvan-zahiri.github.io/Portfolio/" />
   <meta property="og:title" content="Kayvan Zahiri, AI engineer in San Francisco" />
-  <meta property="og:description" content="Founder of BuildGist and ResumeAI. Software engineer at Clipboard Sports." />
+  <meta property="og:description" content="Voice AI, open-source software and research by Kayvan Zahiri, founder of BuildGist and ResumeAI." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kayvan-zahiri.github.io/Portfolio/" />
   <meta property="og:image" content="https://kayvan-zahiri.github.io/Portfolio/og-image.png" />
+  <meta property="og:image:alt" content="Kayvan Zahiri, AI engineer in San Francisco and founder of BuildGist and ResumeAI" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -38,8 +39,11 @@
     <a class="bar-name" href="#top">Kayvan Zahiri</a>
     <nav class="bar-nav" aria-label="Primary">
       <a href="#work">Work</a>
+      <a href="#research">Research</a>
       <a href="#open-source">Open source</a>
+      <a href="#experience">Experience</a>
       <a href="#about">About</a>
+      <a href="#contact">Contact</a>
       <a href="Kayvan_Zahiri_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
     <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">Menu</button>
@@ -52,6 +56,7 @@
     </div>
     <nav aria-label="Menu">
       <a href="#work">Work</a>
+      <a href="#research">Research</a>
       <a href="#open-source">Open source</a>
       <a href="#experience">Experience</a>
       <a href="#about">About</a>
@@ -134,8 +139,9 @@
         <div class="copy">
           <p class="kicker">Founder. macOS app.</p>
           <h3>BuildGist</h3>
-          <p>Explains what Claude Code, Cursor or Codex changed after every run that matters. A local classifier picks those runs: a one-line change to an auth file outranks a 300-line README rewrite. The model has to cite an exact quote for every claim, and each citation is checked in code; a comment or a test’s name can show what someone meant, but only executable code can establish what the code does. Releases are gated on an eval harness for factual accuracy, hallucinations and planted-bug detection.</p>
-          <p class="stack">Python, Rust (Tauri), Claude API, Stripe, Fly.io</p>
+          <p>BuildGist explains what Claude Code, Cursor or Codex changed, ranks issues by severity and hands work off between agents. A local classifier can flag a one-line change to authentication ahead of a 300-line README rewrite. Each explanation cites code that the app checks against the source.</p>
+          <p>I moved from the Claude CLI to Anthropic’s API, comparing Haiku 4.5 and Sonnet 5 on accuracy, latency and cost. Before release, I test for unsupported claims and deliberately planted bugs. At the last checkpoint, 2,491 application tests and 53 Rust tests passed.</p>
+          <p class="stack">Python, Rust (Tauri), Anthropic API, Stripe subscriptions, Fly.io</p>
           <p class="links"><a class="ext" href="https://buildgist.com/" target="_blank" rel="noopener">buildgist.com</a></p>
         </div>
       </article>
@@ -157,8 +163,9 @@
         <div class="copy">
           <p class="kicker">Founder. Built solo.</p>
           <h3>ResumeAI</h3>
-          <p>AI-powered ATS resume optimizer: ATS compatibility scoring, Claude-powered bullet rewriting, AI cover letter generation, PDF/DOCX export and a companion Chrome extension. Reached active users across 7+ countries with 80%+ week-over-week new-user growth.</p>
-          <p class="stack">Next.js, TypeScript, Supabase, Claude API, Stripe, Chrome extension</p>
+          <p>I built ResumeAI to help job seekers check how an applicant tracking system will read their resume. They can rewrite bullets with Claude, draft cover letters, export PDF or DOCX files and work from a job listing with the Chrome extension.</p>
+          <p>ResumeAI reached users in 7+ countries, with new users growing more than 80% week over week.</p>
+          <p class="stack">Next.js, React, TypeScript, Supabase, PostgreSQL, Claude API, Stripe, Chrome extension</p>
           <p class="links"><a class="ext" href="https://withresumeai.com/" target="_blank" rel="noopener">withresumeai.com</a></p>
         </div>
       </article>
@@ -178,11 +185,12 @@
         <div class="copy">
           <p class="kicker">Team project</p>
           <h3>ParkCast SF</h3>
-          <p>End-to-end MLOps system predicting parking occupancy for 12.7K SF blocks at 8.98 MAE / 0.73 R² from a 33-feature LightGBM residual model. Fully automated GitHub Actions retraining pipeline with MLflow tracking and a champion-challenger gate that blocks silent regressions before Cloud Run rollout.</p>
-          <p class="stack">FastAPI, LightGBM, Docker, GCP Cloud Run, GitHub Actions, MLflow</p>
+          <p>Our API predicts parking occupancy for 12,700 San Francisco blocks. I used K-nearest neighbors to estimate conditions on unmetered streets from nearby metered blocks. Training on past observations and weighting recent data more heavily improved predictions during events.</p>
+          <p>The 33-feature LightGBM residual model achieved a mean absolute error of 8.98 and an R² of 0.73. GitHub Actions pulls new DataSF records and retrains the model. Each candidate is checked against the deployed model on the same test set before upload to Cloud Storage and rollout to Cloud Run.</p>
+          <p class="stack">FastAPI, LightGBM, KNN, Docker, GCP Cloud Run, GitHub Actions, MLflow</p>
           <p class="links">
             <a class="ext" href="https://parkcast-sf.vercel.app" target="_blank" rel="noopener">Live demo</a>
-            <a class="ext" href="https://github.com/Brandonminer333/ml-ops-final-project-team-ParkCast-SF" target="_blank" rel="noopener">GitHub</a>
+            <a class="ext" href="https://github.com/Brandonminer333/ParkCast-SF" target="_blank" rel="noopener">GitHub</a>
           </p>
         </div>
       </article>
@@ -200,40 +208,15 @@
           </div>
         </div>
         <div class="copy">
-          <p class="kicker">iOS app</p>
+          <p class="kicker">Creator. iOS app.</p>
           <h3>PantrIQ</h3>
-          <p>Full-stack AI mobile app for pantry management, with recipe suggestions, automated meal planning and shopping lists from scan, voice or text input.</p>
-          <p class="stack">React Native, TypeScript, Supabase, OpenAI, TailwindCSS</p>
+          <p>Scan groceries, say what’s in the fridge or type a list. PantrIQ tracks pantry items, suggests recipes and turns a meal plan into a shopping list.</p>
+          <p class="stack">React Native, TypeScript, Supabase, Apple and Google sign-in, OpenAI, Tailwind CSS</p>
           <p class="links"><a class="ext" href="https://apps.apple.com/us/app/pantriq/id6746662127" target="_blank" rel="noopener">App Store</a></p>
         </div>
       </article>
 
-      <article class="wrap spread" id="asr-age-gap">
-        <div class="scene" data-scene>
-          <figure class="obj skin-card fig" style="--x:7; --y:12; --w:86; --r:-2deg">
-            <p class="fig-title">Word error rate, Whisper</p>
-            <div class="bars" style="--max:8">
-              <span class="bar-label">Twenties</span><span class="fig-bar"><i style="--v:6.53"></i></span><span class="bar-val">6.53%</span>
-              <span class="bar-label">Seventies</span><span class="fig-bar"><i style="--v:4.67"></i></span><span class="bar-val">4.67%</span>
-            </div>
-            <p class="fig-title">Utterances with a 700 ms pause</p>
-            <div class="bars" style="--max:20">
-              <span class="bar-label">Twenties</span><span class="fig-bar"><i style="--v:8"></i></span><span class="bar-val">8.0%</span>
-              <span class="bar-label">Sixties</span><span class="fig-bar"><i style="--v:19.7"></i></span><span class="bar-val">19.7%</span>
-            </div>
-            <figcaption class="fig-note">2,760 Common Voice clips matched on accent, gender and speaker</figcaption>
-          </figure>
-        </div>
-        <div class="copy">
-          <p class="kicker">Benchmark</p>
-          <h3>asr-age-gap</h3>
-          <p>A published benchmark that set out to find an age penalty in speech recognition and found the opposite. On 2,760 Common Voice clips matched on accent, gender and speaker, Whisper scores 4.67% WER on people in their seventies against 6.53% on twenties, replicated on a wav2vec2 CTC control. The penalty is in turn-taking instead: at a fixed 700ms endpoint, 19.7% of sixties utterances carry a pause that long against 8.0% of twenties, which word error rate cannot see.</p>
-          <p class="stack">PyTorch, Whisper, wav2vec2, Common Voice</p>
-          <p class="links"><a class="ext" href="https://github.com/Kayvan-Zahiri/asr-age-gap" target="_blank" rel="noopener">GitHub</a></p>
-        </div>
-      </article>
-
-      <article class="wrap spread flip" id="agent-hands">
+      <article class="wrap spread" id="agent-hands">
         <div class="scene wide" data-scene>
           <div class="obj skin-window legacy" style="--x:3; --y:14; --w:94; --r:-2deg">
             <span class="tb" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span>Meridian Core</span>
@@ -249,7 +232,7 @@
         </div>
       </article>
 
-      <article class="wrap spread" id="earthbench">
+      <article class="wrap spread flip" id="earthbench">
         <div class="scene wide" data-scene>
           <div class="obj skin-card result" style="--x:19; --y:10; --w:62; --r:3deg">
             <p class="result-big">71<span>/75</span></p>
@@ -273,6 +256,24 @@
         <h3 class="more-title">More projects</h3>
         <ul class="more-list" role="list">
           <li>
+            <h4>Fieldglass</h4>
+            <p>An interactive physics notebook. Compare a pendulum’s predicted period of 0.999 seconds with the measured 1.023 seconds, then change the length and inspect how each model responds.</p>
+            <p class="stack">Python, JavaScript, scientific modeling</p>
+            <div class="project-links"><a class="ext" href="https://kayvan-zahiri.github.io/fieldglass/" target="_blank" rel="noopener">Demo</a><a class="ext" href="https://github.com/Kayvan-Zahiri/fieldglass" target="_blank" rel="noopener" aria-label="Fieldglass on GitHub">GitHub</a></div>
+          </li>
+          <li>
+            <h4>turntune</h4>
+            <p>Compare silence-based and transcript-based turn detectors on 40 conversations. See where a faster response cuts someone off, then adjust the threshold and replay the result.</p>
+            <p class="stack">Python, Silero VAD, eot-bench</p>
+            <a class="ext" href="https://github.com/Kayvan-Zahiri/turntune" target="_blank" rel="noopener" aria-label="turntune on GitHub">GitHub</a>
+          </li>
+          <li>
+            <h4>speko-voicebench</h4>
+            <p>Benchmark faster-whisper and Deepgram on the same 15 speech clips. Reproduce word error rates and median and 95th-percentile latency with saved Deepgram responses.</p>
+            <p class="stack">Python, LibriSpeech, Deepgram</p>
+            <a class="ext" href="https://github.com/Kayvan-Zahiri/speko-voicebench" target="_blank" rel="noopener" aria-label="speko-voicebench on GitHub">GitHub</a>
+          </li>
+          <li>
             <h4>handoff-note</h4>
             <p>A Claude Code plugin for switching agents. <code>/handoff</code> writes a HANDOFF.md that quotes your request exactly as you typed it, then lists the decisions made, what changed, what’s left and how to check the work, so Codex, Cursor or a fresh session can pick up without you explaining it again.</p>
             <p class="stack">Claude Code plugin, Skills</p>
@@ -286,9 +287,33 @@
           </li>
           <li>
             <h4>State of ATS 2026</h4>
-            <p>Open dataset of which applicant tracking system 738 large employers use, with a keyless npm API. Version 2.1.0 re-checked the snapshot against live careers portals and cut the verified count from 704 to 421.</p>
+            <p>Which applicant tracking systems do 738 large employers use? The November 9 snapshot includes 436 verified entries and 565 recorded application hosts. The CSV and Node.js API are free to use.</p>
             <p class="stack">Dataset, Node.js, npm, MIT</p>
             <a class="ext" href="https://github.com/Kayvan-Zahiri/state-of-ats-2026" target="_blank" rel="noopener" aria-label="State of ATS 2026 on GitHub">GitHub</a>
+          </li>
+          <li>
+            <h4>Cost-aware agent router</h4>
+            <p>Compare the full cost of completing a task across models. In two of four benchmark tasks, the model with the lowest token price cost more to finish the job.</p>
+            <p class="stack">Python, model routing, cost controls</p>
+            <a class="ext" href="https://github.com/Kayvan-Zahiri/cost-aware-agent-router" target="_blank" rel="noopener" aria-label="Cost-aware agent router on GitHub">GitHub</a>
+          </li>
+          <li>
+            <h4>Structured output agent</h4>
+            <p>Test how well an LLM repairs malformed responses. Returning the validation error fixed all 10 test cases and used 22% fewer calls than a plain retry.</p>
+            <p class="stack">Python, Pydantic, LLM evaluation</p>
+            <a class="ext" href="https://github.com/Kayvan-Zahiri/structured-output-agent" target="_blank" rel="noopener" aria-label="Structured output agent on GitHub">GitHub</a>
+          </li>
+          <li>
+            <h4>IceBreaker Bay</h4>
+            <p>The Community Hockey Index ranks areas by need for hockey programs. An AI agent turns the findings into program plans and bilingual outreach for families. Submitted to the 2026 NHL/NHLPA Hockey Innovation Competition.</p>
+            <p class="stack">Python, Jupyter, Groq</p>
+            <a class="ext" href="https://github.com/Kayvan-Zahiri/icebreaker-bay" target="_blank" rel="noopener" aria-label="IceBreaker Bay on GitHub">GitHub</a>
+          </li>
+          <li>
+            <h4>Music streaming analysis</h4>
+            <p>Compared streams and playlist placement for clean and explicit tracks across music platforms as part of a graduate data visualization project.</p>
+            <p class="stack">Python, Jupyter, Matplotlib</p>
+            <a class="ext" href="https://github.com/Kayvan-Zahiri/593-final-project" target="_blank" rel="noopener" aria-label="Music streaming analysis on GitHub">GitHub</a>
           </li>
           <li>
             <h4>Search Engine</h4>
@@ -299,7 +324,7 @@
           <li>
             <h4>Semiparametric Regression Visualizer</h4>
             <p>Interactive web app for exploring semiparametric regression models. Compare OLS against Generalized Additive Models with real-time visualizations on datasets like Boston Housing and World Happiness.</p>
-            <p class="stack">Python, Streamlit, pygam, statsmodels, Google Cloud Run</p>
+            <p class="stack">Python, Plotly Dash, pyGAM, statsmodels, Google Cloud Run</p>
             <a class="ext" href="https://github.com/Kayvan-Zahiri/Semiparametric-Regression" target="_blank" rel="noopener" aria-label="Semiparametric Regression Visualizer on GitHub">GitHub</a>
           </li>
           <li>
@@ -315,8 +340,14 @@
             <span class="no-link"></span>
           </li>
           <li>
+            <h4>PeopleMuseum</h4>
+            <p>I led development of this full-stack React app at the University of San Francisco. The app loaded in under two seconds with a codebase of over 5,000 lines.</p>
+            <p class="stack">React, JavaScript</p>
+            <span class="no-link"></span>
+          </li>
+          <li>
             <h4>PeopleCodeOpenAI</h4>
-            <p>Python library that gives easy access to OpenAI’s tools and APIs, including text-to-speech, speech recognition and RAG. Used in introductory courses at USF.</p>
+            <p>I created this Python library for text-to-speech, speech recognition and retrieval-augmented generation. USF used it in introductory courses.</p>
             <p class="stack">Python, OpenAI API, RAG, Speech recognition</p>
             <span class="no-link"></span>
           </li>
@@ -324,15 +355,99 @@
       </div>
     </section>
 
+    <!-- Research -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <h2 class="sec-title" id="research-title">Research</h2>
+      </div>
+
+      <article class="wrap spread" id="slim-attention">
+        <div class="scene" data-scene>
+          <figure class="obj skin-card fig" style="--x:7; --y:12; --w:86; --r:2deg">
+            <p class="fig-title">Multi-head attention</p>
+            <div class="bars" style="--max:100">
+              <span class="bar-label">Standard</span><span class="fig-bar"><i style="--v:100"></i></span><span class="bar-val">100%</span>
+              <span class="bar-label">Slim</span><span class="fig-bar"><i style="--v:50"></i></span><span class="bar-val">50%</span>
+            </div>
+            <p class="fig-title">Whisper</p>
+            <div class="bars" style="--max:100">
+              <span class="bar-label">Standard</span><span class="fig-bar"><i style="--v:100"></i></span><span class="bar-val">100%</span>
+              <span class="bar-label">Slim</span><span class="fig-bar"><i style="--v:12.5"></i></span><span class="bar-val">12.5%</span>
+            </div>
+            <figcaption class="fig-note">Context memory as a share of the standard implementation for each model</figcaption>
+          </figure>
+        </div>
+        <div class="copy">
+          <p class="kicker">arXiv preprint · Revised October 30, 2026</p>
+          <h3>Slim Attention</h3>
+          <p>Can a transformer keep the same attention calculation while storing less context? We showed how to cache just the keys, cutting context memory in half for multi-head attention. On Whisper, the reduction was eightfold.</p>
+          <p>I tested how numerical precision affects Whisper’s cross-attention across model sizes and contributed the Whisper experiments to the paper.</p>
+          <p class="stack">Nils Graef, Kayvan Zahiri and Andrew Wasielewski</p>
+          <p class="links">
+            <a class="ext" href="https://arxiv.org/abs/2503.05840v3" target="_blank" rel="noopener" aria-label="Read the paper, Slim attention: cut your context memory in half without loss – K-cache is all you need for MHA">Read the paper</a>
+            <a class="ext" href="https://github.com/OpenMachine-ai/transformer-tricks" target="_blank" rel="noopener">Code</a>
+            <a class="ext" href="https://github.com/OpenMachine-ai/transformer-tricks/pull/23" target="_blank" rel="noopener">Whisper experiments</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="wrap spread flip" id="asr-age-gap">
+        <div class="scene" data-scene>
+          <figure class="obj skin-card fig" style="--x:7; --y:12; --w:86; --r:-2deg">
+            <p class="fig-title">Word error rate, Whisper</p>
+            <div class="bars" style="--max:8">
+              <span class="bar-label">Twenties</span><span class="fig-bar"><i style="--v:6.53"></i></span><span class="bar-val">6.53%</span>
+              <span class="bar-label">Seventies</span><span class="fig-bar"><i style="--v:4.67"></i></span><span class="bar-val">4.67%</span>
+            </div>
+            <p class="fig-title">Utterances with a 700 ms pause</p>
+            <div class="bars" style="--max:20">
+              <span class="bar-label">Twenties</span><span class="fig-bar"><i style="--v:8"></i></span><span class="bar-val">8.0%</span>
+              <span class="bar-label">Sixties</span><span class="fig-bar"><i style="--v:19.7"></i></span><span class="bar-val">19.7%</span>
+            </div>
+            <figcaption class="fig-note">2,760 Common Voice clips matched on accent, gender and speaker</figcaption>
+          </figure>
+        </div>
+        <div class="copy">
+          <p class="kicker">Benchmark</p>
+          <h3>asr-age-gap</h3>
+          <p>On 2,760 matched Common Voice clips, Whisper made fewer transcription errors for speakers in their seventies than for those in their twenties. I replicated the result with wav2vec2.</p>
+          <p>The gap showed up in pauses. A voice agent that takes over after 700 ms of silence could interrupt 19.7% of utterances from speakers in their sixties, compared with 8.0% for speakers in their twenties.</p>
+          <p class="stack">PyTorch, Whisper, wav2vec2, Common Voice</p>
+          <p class="links"><a class="ext" href="https://github.com/Kayvan-Zahiri/asr-age-gap" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
+      </article>
+    </section>
+
     <!-- Open source -->
     <section class="section" id="open-source" aria-labelledby="oss-title">
       <div class="wrap">
         <h2 class="sec-title" id="oss-title">Open source</h2>
-        <p class="sec-lede">101 pull requests merged into third-party production repos, with more in review.</p>
+        <p class="sec-lede">101+ pull requests merged into third-party production repositories, including OpenAI, Google, NVIDIA, Microsoft and Meta projects.</p>
+        <p class="links"><a class="ext" href="https://github.com/search?q=author%3AKayvan-Zahiri+is%3Apr+is%3Amerged+-user%3AKayvan-Zahiri+is%3Apublic+merged%3A%3C%3D2026-12-03&amp;type=pullrequests" target="_blank" rel="noopener">332 public merges outside my own repositories · Dec 3, 2026</a></p>
       </div>
 
       <div class="wrap">
         <div class="prs" data-scene>
+          <article class="obj flow skin-card pr">
+            <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
+            <strong><a class="cover" href="https://github.com/NVIDIA-NeMo/Speech/pull/16200" target="_blank" rel="noopener">NVIDIA-NeMo/Speech #16200</a></strong>
+            <span class="pr-desc">The final speech segment ended at the start of the last audio frame. I fixed the timestamp so the segment includes the entire frame.</span>
+          </article>
+          <article class="obj flow skin-card pr">
+            <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
+            <strong><a class="cover" href="https://github.com/deepgram/deepgram-python-sdk/pull/807" target="_blank" rel="noopener">deepgram/deepgram-python-sdk #807</a></strong>
+            <span class="pr-desc">The SDK now counts the words a voice will actually say when a pronunciation is written inline.</span>
+          </article>
+          <article class="obj flow skin-card pr">
+            <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
+            <strong><a class="cover" href="https://github.com/Lightning-AI/torchmetrics/pull/3452" target="_blank" rel="noopener">Lightning-AI/torchmetrics #3452</a></strong>
+            <span class="pr-desc">Batched precision-recall curve updates so peak memory no longer grows with the number of thresholds.</span>
+          </article>
+          <article class="obj flow skin-card pr">
+            <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
+            <strong><a class="cover" href="https://github.com/coveragepy/coveragepy/pull/2258" target="_blank" rel="noopener">coveragepy/coveragepy #2258</a></strong>
+            <span class="pr-desc">Fixed XML coverage reports that dropped files when two source directories contained files with the same name.</span>
+          </article>
           <article class="obj flow skin-card pr">
             <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
             <strong><a class="cover" href="https://github.com/openai/whisper/pull/2836" target="_blank" rel="noopener">openai/whisper #2836</a></strong>
@@ -352,7 +467,7 @@
           </article>
           <article class="obj flow skin-card pr">
             <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
-            <strong>microsoft/onnxscript <a href="https://github.com/microsoft/onnxscript/pull/3097" target="_blank" rel="noopener">#3097</a>, <a href="https://github.com/microsoft/onnxscript/pull/3098" target="_blank" rel="noopener">#3098</a>, <a href="https://github.com/microsoft/onnxscript/pull/3099" target="_blank" rel="noopener">#3099</a>, <a href="https://github.com/microsoft/onnxscript/pull/3101" target="_blank" rel="noopener">#3101</a> and <a href="https://github.com/microsoft/onnxscript/pull/3102" target="_blank" rel="noopener">#3102</a></strong>
+            <strong>Microsoft ONNX Script</strong>
             <span class="pr-desc">Five fixes to the graph rewriter, starting with Relu/Clip chains it fused even when their ranges didn’t overlap.</span>
           </article>
           <article class="obj flow skin-card pr">
@@ -379,7 +494,7 @@
           <article class="obj flow skin-card pr">
             <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
             <strong>astral-sh/uv <a href="https://github.com/astral-sh/uv/pull/21144" target="_blank" rel="noopener">#21144</a> and <a href="https://github.com/astral-sh/uv/pull/21146" target="_blank" rel="noopener">#21146</a></strong>
-            <span class="pr-desc">Two fixes into uv.</span>
+            <span class="pr-desc">Fixed URL handling for links ending in <code>.py</code> and kept the virtual environment hint visible for interpreters outside <code>bin</code>.</span>
             <span class="pr-note">Merged by Astral’s co-founder.</span>
           </article>
           <article class="obj flow skin-card pr">
@@ -391,13 +506,18 @@
           <article class="obj flow skin-card pr">
             <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
             <strong><a class="cover" href="https://github.com/AssemblyAI/assemblyai-python-sdk/pull/234" target="_blank" rel="noopener">assemblyai-python-sdk #234</a></strong>
-            <span class="pr-desc">AssemblyAI took two in one evening.</span>
+            <span class="pr-desc">Preserved model configuration for applications using Pydantic v1.</span>
             <span class="pr-note">Named in their v1.3.0 release notes.</span>
           </article>
           <article class="obj flow skin-card pr">
             <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
             <strong><a class="cover" href="https://github.com/elevenlabs/elevenlabs-python/pull/858" target="_blank" rel="noopener">elevenlabs-python #858</a></strong>
             <span class="pr-desc">Closed as untouchable generated code until I showed the file was listed in their own .fernignore.</span>
+          </article>
+          <article class="obj flow skin-card pr">
+            <span class="pill merged"><svg aria-hidden="true"><use href="#i-merge" /></svg>Merged</span>
+            <strong><a class="cover" href="https://github.com/pyannote/pyannote-audio/pull/2049" target="_blank" rel="noopener">pyannote-audio #2049</a></strong>
+            <span class="pr-desc">Switched to 64-bit precision when counting frames for diarization error rates, which measure how accurately a system identifies who spoke when.</span>
           </article>
           <article class="obj flow skin-card pr">
             <span class="pill open"><svg aria-hidden="true"><use href="#i-pr" /></svg>In review</span>
@@ -413,11 +533,6 @@
             <span class="pill open"><svg aria-hidden="true"><use href="#i-pr" /></svg>In review</span>
             <strong><a class="cover" href="https://github.com/scikit-learn/scikit-learn/pull/34716" target="_blank" rel="noopener">scikit-learn #34716</a></strong>
             <span class="pr-desc"><code>RadiusNeighborsRegressor</code> silently returned a sentinel value for empty neighborhoods with integer targets.</span>
-          </article>
-          <article class="obj flow skin-card pr">
-            <span class="pill open"><svg aria-hidden="true"><use href="#i-pr" /></svg>In review</span>
-            <strong><a class="cover" href="https://github.com/microsoft/onnxruntime/pull/32376" target="_blank" rel="noopener">microsoft/onnxruntime #32376</a></strong>
-            <span class="pr-desc">Shape inference for ONNX reduction operators.</span>
           </article>
         </div>
       </div>
@@ -524,7 +639,7 @@
               <h3>University of San Francisco</h3>
               <p class="role-title">Software Developer</p>
               <ul>
-                <li>Created and deployed 2 generative AI Thunkable apps, one featured on the site’s front page</li>
+                <li>Created and deployed 2 generative AI Thunkable apps, one featured on the PeopleCode.ai homepage</li>
                 <li>Lead developer on a full-stack PeopleMuseum project, 5,000+ lines of code</li>
                 <li>Built front-end UI with React JS, achieving load times under 2 seconds</li>
               </ul>
@@ -544,8 +659,9 @@
         </div>
         <div class="about-copy">
           <h2 class="sec-title" id="about-title">About</h2>
-          <p>I’m an AI engineer and a software engineer at Clipboard Sports, a sports technology startup. I founded BuildGist, a Mac app that explains what coding agents changed, and ResumeAI, an AI-powered resume platform I built solo that’s now used across 7+ countries. Before that I was on the Voice AI team at Asurion, where I built a voice turn-detection system and scaled an automated labeling pipeline to 400K+ audio samples, used to fine-tune a Whisper-based model for real-time conversational AI.</p>
-          <p>With a B.S. in Computer Science and an M.S. in Data Science &amp; AI from the University of San Francisco, I work across the full AI/ML lifecycle, from training and fine-tuning LLMs with RLHF to shipping production MLOps pipelines and full-stack apps end to end.</p>
+          <p>I’m a software engineer at Clipboard Sports, where I work with the founder and engineering team on the first product release. I also support graduate data science courses as a teaching assistant at the University of San Francisco.</p>
+          <p>At Asurion, I built a system that learns when someone has finished speaking. I built a pipeline that automatically labeled over 400,000 audio samples and used them to fine-tune a Whisper-based model for live conversations.</p>
+          <p>I founded BuildGist and ResumeAI. My research looks at how much memory speech models need and how voice agents handle pauses across age groups.</p>
           <dl class="rows focus">
             <div><dt>AI / ML</dt><dd>LLM fine-tuning, RLHF, RAG, voice AI, prompt engineering and model evaluation</dd></div>
             <div><dt>Full-stack</dt><dd>React, Next.js, TypeScript, Python. Apps from database to deployment</dd></div>
@@ -558,11 +674,12 @@
         <div>
           <h3 class="list-title">Skills</h3>
           <dl class="rows">
-            <div><dt>Languages</dt><dd>Python, TypeScript, Java, C, SQL, NoSQL, JavaScript, HTML/CSS</dd></div>
+            <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, C, SQL, HTML/CSS</dd></div>
             <div><dt>AI / ML</dt><dd>Generative AI, LLM fine-tuning, RLHF, voice AI, prompt engineering, model evaluation, RAG, deep learning, PyTorch, Whisper, Claude API, OpenAI</dd></div>
             <div><dt>Data science</dt><dd>PySpark, SparkSQL, Pandas, NumPy, Scikit-Learn, Matplotlib, Plotly, ETL pipelines, regression, classification, unsupervised learning</dd></div>
-            <div><dt>Tools &amp; platforms</dt><dd>Claude Code, Cursor, Codex, AWS, GCP, Docker, Git / GitHub, Bash, LiveKit, MLflow, Dagster, Apache Airflow, dlt / dbt, MongoDB, distributed computing</dd></div>
-            <div><dt>Frameworks</dt><dd>React / React Native (Expo), Next.js, Tauri, FastAPI, Supabase, Stripe, TailwindCSS, Streamlit, Bootstrap, Eclipse Jetty, Maven</dd></div>
+            <div><dt>Tools &amp; platforms</dt><dd>Claude Code, Cursor, Codex, AWS, GCP, Docker, Git / GitHub, Bash, LiveKit, MLflow, Dagster, Apache Airflow, dlt / dbt, distributed computing</dd></div>
+            <div><dt>Data &amp; APIs</dt><dd>PostgreSQL, SQLite, MongoDB, NoSQL, Supabase, REST APIs</dd></div>
+            <div><dt>Frameworks</dt><dd>React / React Native (Expo), Next.js, Tauri, FastAPI, Stripe, Tailwind CSS, Streamlit, Bootstrap, Eclipse Jetty, Maven</dd></div>
           </dl>
         </div>
         <div>
@@ -570,12 +687,11 @@
           <ul class="edu" role="list">
             <li><b>M.S. in Data Science &amp; Artificial Intelligence</b><span>University of San Francisco</span><span class="when">Jul 2025 – Jun 2026</span></li>
             <li><b>B.S. in Computer Science</b><span>University of San Francisco</span><span class="when">Aug 2021 – May 2025</span></li>
+          </ul>
+          <h3 class="list-title">Certifications</h3>
+          <ul class="edu" role="list">
             <li><b>AWS Certified Cloud Practitioner</b><span>Amazon Web Services</span></li>
             <li><b>Google Cloud Digital Leader</b><span>Google Cloud</span></li>
-          </ul>
-          <h3 class="list-title pub-title">Publication</h3>
-          <ul class="edu" role="list">
-            <li><b><a class="ext" href="https://arxiv.org/abs/2503.05840" target="_blank" rel="noopener">Slim attention: cut your context memory in half without loss. K-cache is all you need for MHA</a></b><span>N. Graef, K. Zahiri, A. Wasielewski</span><span class="when">arXiv preprint, 2026</span></li>
           </ul>
         </div>
       </div>

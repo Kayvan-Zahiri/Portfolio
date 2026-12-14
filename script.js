@@ -33,7 +33,7 @@
       o.oy = e.clientY - o.y;
       o.vx = o.vy = 0;
       o.lt = performance.now();
-      try { el.setPointerCapture(e.pointerId); } catch (_) { /* older browsers */ }
+      try { (e.target.closest("a") || el).setPointerCapture(e.pointerId); } catch (_) { /* older browsers */ }
       el.style.zIndex = String(++z);
       el.classList.add('held');
       wake();
@@ -178,12 +178,6 @@
     raf = requestAnimationFrame(tick);
   }
 
-  // The first screen settles right away.
-  const table = document.querySelector('.table');
-  const tableObjs = table ? [...table.querySelectorAll('.obj')].map(register) : [];
-  const onTable = list => list.filter(o => getComputedStyle(o.el).display !== 'none');
-  requestAnimationFrame(() => place(onTable(tableObjs), 160, 1.08));
-
   // Everything further down settles when it comes into view.
   const scenes = [...document.querySelectorAll('[data-scene]')];
   const byScene = new Map();
@@ -211,8 +205,7 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       for (const o of all) o.r = tiltOf(o.el);
-      const hidden = onTable(tableObjs.filter(o => !o.placed));
-      if (hidden.length) place(hidden, 160, 1.08);
+
       wake();
     }, 120);
   });
@@ -265,4 +258,207 @@
     menuBtn.hidden = true;
     document.documentElement.classList.remove('js');
   }
+})();
+
+// Browse featured work in place. Direct project URLs also select the right panel.
+(() => {
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const button = text => {
+    const el = document.createElement('button');
+    el.textContent = text;
+    return el;
+  };
+  const reveal = new Map();
+  for (const section of all('#work, #research')) {
+    const choices = document.createElement('div');
+    choices.className = 'choices';
+    choices.role = 'group';
+    choices.setAttribute('aria-label', section.id === 'work' ? 'Featured projects' : 'Research projects');
+    section.querySelector('h2').after(choices);
+    const projects = [...section.querySelectorAll('.spread')];
+    projects.forEach(project => {
+      const tab = button(project.querySelector('h3').textContent);
+      tab.setAttribute('aria-controls', project.id);
+      choices.append(tab);
+      const select = () => {
+        projects.forEach((item, i) => {
+          item.hidden = item !== project;
+          choices.children[i].setAttribute('aria-pressed', item === project);
+        });
+      };
+      reveal.set(project,select);
+      tab.onclick = () => {
+        select();
+        history.replaceState(null, '', '#' + project.id);
+      };
+    });
+    reveal.get(projects[0])();
+  }
+
+  for (const list of all('.more-list, .prs')) {
+    const limit = list.matches('.prs') ? 6 : 4;
+    const items = [...list.children];
+    const toggle = button('');
+    toggle.className = 'expand';
+    list.after(toggle);
+    function expand(open) {
+      items.slice(limit).forEach(item => item.hidden = !open);
+      toggle.setAttribute('aria-expanded', open);
+      toggle.textContent = open ? 'Show fewer ↑' : 'Show all ' + items.length + ' ' + (limit === 6 ? 'contributions' : 'projects') + ' ↓';
+    }
+    items.slice(limit).forEach(item => reveal.set(item, () => expand(true)));
+    toggle.onclick = () => {
+      const closing = toggle.getAttribute('aria-expanded') === 'true';
+      expand(!closing);
+      if (closing) list.scrollIntoView();
+    };
+    expand(false);
+  }
+
+  all('.role').forEach((role, i) => {
+    const title = role.querySelector('h3');
+    const details = role.querySelector('ul');
+    const toggle = button(title.textContent);
+    title.replaceChildren(toggle);
+    const expand = open => {
+      details.hidden = !open;
+      toggle.setAttribute('aria-expanded',open);
+    };
+    expand(i === 0);
+    toggle.onclick = () => expand(details.hidden);
+    reveal.set(role, () => expand(true));
+  });
+
+  const links = all('.bar-nav a');
+  const sections = links.map(link => $(link.hash));
+  const markSection = () => {
+    const active = sections.findLastIndex(section => section.querySelector('h2').getBoundingClientRect().top <= innerHeight * .35);
+    links.forEach((link,i) => {
+      if (i === active && $('#contact').getBoundingClientRect().top > innerHeight * .35) {
+        link.setAttribute('aria-current','location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+  addEventListener('scroll',markSection,{passive:true});
+  markSection();
+
+  if (navigator.clipboard) {
+    const copy = button('Copy email');
+    $('.contact .links').prepend(copy);
+    copy.onclick = async () => {
+      const email = $('.contact-email');
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        copy.textContent = 'Copied!';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(email);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        copy.textContent = 'Email selected';
+      }
+      setTimeout(() => copy.textContent = 'Copy email', 2000);
+    };
+  }
+
+  const search = $('#search');
+  const input = search.querySelector('input');
+  const results = search.querySelector('nav');
+  const entries = all('.section, .spread, .more-list li, .pr, .role').map((item,i) => {
+    const section = item.closest('.section');
+    const category = section.querySelector('h2').textContent;
+    const name = item.querySelector('h2,h3,h4,strong').textContent.trim();
+    if (!item.id) item.id = 'entry-' + i;
+    const info = item === section ? 'Section' : item.querySelector('.role-title')?.textContent || category;
+    const content = item === section && !['about','contact'].includes(item.id) ? name : item.textContent;
+    return {name, info, item, text: content.toLowerCase()};
+  });
+  function render() {
+    const query = input.value.trim().toLowerCase();
+    results.replaceChildren();
+    const matches = entries.filter(entry => query ? query.split(/\s+/).every(word => entry.text.includes(word)) : entry.info === 'Section');
+    for (const {name,info,item} of matches) {
+      const link = document.createElement('a');
+      link.href = '#' + item.id;
+      const label = document.createElement('small');
+      label.textContent = info;
+      link.append(name,label);
+      link.onclick = () => {
+        search.close();
+        reveal.get(item)?.();
+        item.tabIndex = -1;
+        item.focus({preventScroll:true});
+      };
+      results.append(link);
+    }
+    if (!matches.length) results.textContent = 'No matches. Try “speech” or “Python”.';
+    results.scrollTop = 0;
+  }
+  $('#find').onclick = () => {
+    input.value = '';
+    render();
+    search.showModal();
+  };
+  input.oninput = render;
+  search.querySelector('button').onclick = () => search.close();
+  search.onkeydown = e => {
+    const links = [...results.children];
+    if (e.key === 'Enter' && e.target === input) links[0]?.click();
+    if (['ArrowDown','ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      const next = links.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1);
+      (links[next] || input).focus();
+    }
+  };
+  document.addEventListener('keydown',e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (!$('dialog[open]')) $('#find').click();
+    }
+  });
+  function route() {
+    const item = document.getElementById(location.hash.slice(1));
+    if (reveal.has(item)) {
+      reveal.get(item)();
+      item.scrollIntoView();
+    }
+  }
+  route();
+  addEventListener('hashchange',route);
+
+  const zoom = document.createElement('dialog');
+  zoom.id = 'preview';
+  zoom.setAttribute('aria-label','Project preview');
+  document.body.append(zoom);
+  const close = button('×');
+  close.setAttribute('aria-label','Close preview');
+  close.onclick = () => zoom.close();
+  zoom.onclose = () => zoom.replaceChildren();
+  for (const media of all('.scene .obj:not(.skin-icon) img, .scene video, .about-photo img')) {
+    const card = media.closest('.obj');
+    card.tabIndex = 0;
+    card.role = 'button';
+    card.setAttribute('aria-label','Enlarge ' + (media.alt || media.getAttribute('aria-label')));
+    card.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    };
+    card.onclick = () => {
+      const copy = media.cloneNode(true);
+      copy.loading = 'eager';
+      copy.controls = true;
+      zoom.replaceChildren(close,copy);
+      zoom.showModal();
+    };
+  }
+  for (const modal of [zoom,search]) modal.onclick = e => {
+    const bounds = modal.getBoundingClientRect();
+    if (e.target === modal && (e.clientX < bounds.left || e.clientX > bounds.right ||
+        e.clientY < bounds.top || e.clientY > bounds.bottom)) modal.close();
+  };
 })();
